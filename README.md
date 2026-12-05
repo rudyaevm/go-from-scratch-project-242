@@ -22,8 +22,39 @@ cd go-from-scratch-project-242
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Обычный подсчет размера:
 
+```bash
+./bin/hexlet-path-size testdata/
+```
+
+Человекочитаемый формат:
+
+```bash
+./bin/hexlet-path-size -H testdata/
+```
+
+Учет скрытых файлов:
+
+```bash
+./bin/hexlet-path-size -H -a testdata/
+```
+
+Рекурсивный подсчет всех файлов, включая скрытые:
+
+```bash
+./bin/hexlet-path-size -H -a -r testdata/
+```
+
+Просмотр справки:
+
+```bash
+./bin/hexlet-path-size -h
+```
+
+## Демонстрация работы
+
+[Посмотреть запись Asciinema](https://github.com/rudyaevm/go-from-scratch-project-242/blob/main/demo.cast)
 ---
 
 <details>
