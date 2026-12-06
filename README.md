@@ -54,7 +54,7 @@ cd go-from-scratch-project-242
 
 ## Демонстрация работы
 
-[Посмотреть запись Asciinema](https://github.com/rudyaevm/go-from-scratch-project-242/blob/main/demo.cast)
+[Посмотреть запись Asciinema](https://asciinema.org/a/KL15NcTLrZSXeJ5h)
 ---
 
 <details>
