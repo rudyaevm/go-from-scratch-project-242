@@ -2,6 +2,7 @@ package code
 
 import (
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"strings"
@@ -35,36 +36,40 @@ func GetPathSize(path string, recursive, human, all bool) (string, error) {
 func getDirectorySize(path string, recursive, all bool) (int64, error) {
 	var size int64
 
-	entries, err := os.ReadDir(path)
-	if err != nil {
-		return 0, err
-	}
-
-	for _, entry := range entries {
-		if !all && strings.HasPrefix(entry.Name(), ".") {
-			continue
+	err := filepath.WalkDir(path, func(currentPath string, entry fs.DirEntry, err error) error {
+		if err != nil {
+			return err
 		}
 
-		entryPath := filepath.Join(path, entry.Name())
+		if currentPath == path {
+			return nil
+		}
+
+		if !all && strings.HasPrefix(entry.Name(), ".") {
+			if entry.IsDir() {
+				return filepath.SkipDir
+			}
+			return nil
+		}
 
 		if entry.IsDir() {
-			if recursive {
-				dirSize, err := getDirectorySize(entryPath, recursive, all)
-				if err != nil {
-					return 0, err
-				}
-
-				size += dirSize
+			if !recursive {
+				return filepath.SkipDir
 			}
-			continue
+			return nil
 		}
 
-		fileInfo, err := entry.Info()
+		info, err := entry.Info()
 		if err != nil {
-			return 0, err
+			return err
 		}
 
-		size += fileInfo.Size()
+		size += info.Size()
+
+		return nil
+	})
+	if err != nil {
+		return 0, err
 	}
 
 	return size, nil
