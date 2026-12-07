@@ -7,6 +7,7 @@ import (
 	"strings"
 )
 
+// GetPathSize returns the size of a file or directory in the specified format.
 func GetPathSize(path string, recursive, human, all bool) (string, error) {
 	info, err := os.Lstat(path)
 	if err != nil {
